@@ -1,0 +1,1 @@
+../../.cursor/skills/profitability-analysis/SKILL.md

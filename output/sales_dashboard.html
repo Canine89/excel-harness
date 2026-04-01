@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경영진 영업 대시보드</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root { --navy: #1F4E79; --bg: #f0f2f5; }
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: var(--bg); margin: 0; padding: 24px; }
+    h1 { color: var(--navy); }
+    .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+    .kpi .card { background: #fff; border-left: 4px solid var(--navy); border-radius: 6px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .kpi .card strong { font-size: 24px; color: var(--navy); }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .tables { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+    @media (max-width: 900px) { .charts, .tables { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th { background: var(--navy); color: #fff; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #ddd; }
+    canvas { max-height: 280px; }
+  </style>
+</head>
+<body>
+  <h1>경영진 영업 대시보드</h1>
+  <p>생성일: 2026-04-01 | sales_marketing_raw_v2.csv</p>
+  <div class="kpi">
+    <div class="card"><div>총매출 (취소 제외)</div><strong>2,446,874,350원</strong><div style="font-size:13px;color:#c62828">전월 대비 ▼ 8.4%</div></div>
+    <div class="card"><div>평균 이익률</div><strong>64.5%</strong><div style="font-size:12px;color:#666">취소 제외 기준</div></div>
+    <div class="card"><div>취소율</div><strong>11.6%</strong><div style="font-size:12px;color:#666">취소 58건 / 전체 499건</div></div>
+    <div class="card"><div>총 주문건수</div><strong>499건</strong></div>
+  </div>
+  <div class="charts">
+    <div><h3 style="color:var(--navy)">월별 매출 추세</h3><canvas id="lineM"></canvas></div>
+    <div><h3 style="color:var(--navy)">제품카테고리별 매출</h3><canvas id="donutC"></canvas></div>
+  </div>
+  <div class="tables">
+    <div><h4 style="color:var(--navy)">Top 5 영업담당자</h4><table><tr><th>담당자</th><th>매출</th></tr>
+<tr><td>최유진</td><td>470,841,950원</td></tr>
+<tr><td>윤하은</td><td>408,313,700원</td></tr>
+<tr><td>이서연</td><td>327,182,775원</td></tr>
+<tr><td>박지훈</td><td>295,391,000원</td></tr>
+<tr><td>정태영</td><td>263,170,975원</td></tr>
+</table></div><div><h4 style="color:var(--navy)">Top 5 고객사</h4><table><tr><th>고객사</th><th>매출</th></tr>
+<tr><td>동아건설</td><td>217,028,500원</td></tr>
+<tr><td>대성물산</td><td>192,800,850원</td></tr>
+<tr><td>동방엔지니어링</td><td>178,618,700원</td></tr>
+<tr><td>제일기획</td><td>164,183,600원</td></tr>
+<tr><td>태광섬유</td><td>159,676,200원</td></tr>
+</table></div><div><h4 style="color:var(--navy)">Top 5 제품</h4><table><tr><th>제품</th><th>매출</th></tr>
+<tr><td>클라우드 ERP 라이선스</td><td>600,425,000원</td></tr>
+<tr><td>그룹웨어 50인</td><td>480,200,000원</td></tr>
+<tr><td>노트북 프로 15</td><td>341,187,500원</td></tr>
+<tr><td>CRM 솔루션</td><td>301,680,000원</td></tr>
+<tr><td>보안 솔루션 연간</td><td>127,800,000원</td></tr>
+</table></div></div>
+<script>
+new Chart(document.getElementById('lineM'), { type: 'line', data: { labels: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], datasets: [{ label: '매출', data: [394578975, 330874875, 432734050, 444402550, 440537900, 403746000, 0, 0, 0, 0, 0, 0], borderColor: '#1F4E79', fill: false, tension: 0.2 }] }, options: { responsive: true } });
+new Chart(document.getElementById('donutC'), { type: 'doughnut', data: { labels: ["소프트웨어", "전자기기", "가구", "소모품", "사무용품"], datasets: [{ data: [1635079000, 429939950, 318252500, 34955450, 28647450], backgroundColor: ['#1F4E79','#2E75B6','#8FAADC','#C55A11','#70AD47'] }] }, options: { responsive: true } });
+</script>
+</body></html>

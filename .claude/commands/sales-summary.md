@@ -1,0 +1,1 @@
+../../.cursor/skills/sales-summary/SKILL.md

@@ -1,0 +1,1 @@
+../../.cursor/skills/csv-data-quality/SKILL.md

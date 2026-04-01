@@ -1,0 +1,1 @@
+../../.cursor/skills/campaign-performance/SKILL.md
